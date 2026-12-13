@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { IconBrandFacebookFilled, IconBrandGithubFilled, IconBrandLinkedinFilled } from "@tabler/icons-react";
+import { FacebookLogoIcon, GithubLogoIcon, LinkedinLogoIcon } from "@phosphor-icons/react";
 import { SOCIALS, NAME } from "@/data/profile";
 import { sfx } from "@/lib/sound";
 
@@ -16,9 +16,9 @@ const NAV = [
 ];
 
 const ICONS = {
-  linkedin: IconBrandLinkedinFilled,
-  github: IconBrandGithubFilled,
-  facebook: IconBrandFacebookFilled,
+  linkedin: LinkedinLogoIcon,
+  github: GithubLogoIcon,
+  facebook: FacebookLogoIcon,
 } as const;
 
 type SocialId = (typeof SOCIALS)[number]["id"];
@@ -204,7 +204,7 @@ export const Island = () => {
                     data-sfx="tap"
                     className="no-scale flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-[color,background-color,transform] duration-150 ease-out hover:scale-110 hover:bg-white/10 hover:text-white"
                   >
-                    <Icon size={18} />
+                    <Icon size={18} weight="fill" />
                   </a>
                 </li>
               );

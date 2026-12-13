@@ -1,6 +1,8 @@
 /** One page per question people search for. The first paragraph answers it; everything after is proof. */
+import type { ANSWER_PATHS } from "./answer-paths";
+
 export type Answer = {
-  path: string;
+  path: (typeof ANSWER_PATHS)[number];
   question: string;
   /** Search title, up to about 60 characters. */
   title: string;

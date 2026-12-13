@@ -82,6 +82,7 @@ export const LinkPreview = ({
             src={src}
             width={width}
             height={height}
+            loading="lazy"
             alt="hidden image"
           />
         </div>

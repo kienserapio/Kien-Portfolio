@@ -1,18 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import {
-  IconBookmark,
-  IconDots,
-  IconGavel,
-  IconHeart,
-  IconMessageCircle,
-  IconMicrophone2,
-  IconRosetteDiscountCheckFilled,
-  IconSend,
-  IconUsers,
-  type Icon,
-} from "@tabler/icons-react";
+import { ArrowUpRightIcon, BookmarkSimpleIcon, ChatCircleIcon, DotsThreeIcon, GavelIcon, HeartIcon, MicrophoneStageIcon, PaperPlaneTiltIcon, SealCheckIcon, UsersIcon, type Icon } from "@phosphor-icons/react";
+import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import { Reveal } from "@/components/fx/Reveal";
 import { CountUp } from "@/components/fx/CountUp";
@@ -29,7 +18,7 @@ import { PERSON_ID, SITE_URL } from "@/lib/site";
 const FILTERS: ("All" | TalkKind)[] = ["All", "Speaker", "Judge", "Organizer"];
 const FORMATS = ["Keynote", "Panel", "Workshop", "Hackathon judging"];
 
-const KIND_ICON: Record<TalkKind, Icon> = { Speaker: IconMicrophone2, Judge: IconGavel, Organizer: IconUsers };
+const KIND_ICON: Record<TalkKind, Icon> = { Speaker: MicrophoneStageIcon, Judge: GavelIcon, Organizer: UsersIcon };
 
 const SPEAK_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Speaking invitation")}&body=${encodeURIComponent(
   "Hi Kien,\n\nWe'd love to invite you to speak at our event.\n\nEvent:\nDate:\nAudience:\nTopic:\n\nThank you!",
@@ -102,24 +91,24 @@ const Post = ({ talk }: { talk: Talk }) => {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1 text-sm font-medium text-ink">
             <span className="truncate">{talk.host}</span>
-            {talk.url && <IconRosetteDiscountCheckFilled size={15} className="shrink-0 text-ink" aria-label="Official event page" />}
+            {talk.url && <SealCheckIcon weight="fill" size={15} className="shrink-0 text-ink" aria-label="Official event page" />}
           </div>
           <div className="text-xs text-ink/50">
             {talk.date} · {talk.kind}
           </div>
         </div>
-        <IconDots size={18} className="shrink-0 text-ink/40" aria-hidden />
+        <DotsThreeIcon size={18} className="shrink-0 text-ink/40" aria-hidden />
       </header>
 
       {/* photo */}
-      <Photo src={talkImage(talk)} alt={`${talk.event}, ${talk.host}`} ratio="4/5" className="rounded-none" label="Event photo coming soon" />
+      <Photo src={talkImage(talk)} alt={`${talk.event}, ${talk.host}`} ratio="4/5" sizes="(min-width: 640px) 540px, 92vw" className="rounded-none" label="Event photo coming soon" />
 
       {/* actions (decorative) */}
       <div aria-hidden className="flex items-center gap-4 px-4 pt-3.5 text-ink/80">
-        <IconHeart size={22} stroke={1.6} />
-        <IconMessageCircle size={22} stroke={1.6} />
-        <IconSend size={22} stroke={1.6} />
-        <IconBookmark size={22} stroke={1.6} className="ml-auto" />
+        <HeartIcon size={22} />
+        <ChatCircleIcon size={22} />
+        <PaperPlaneTiltIcon size={22} />
+        <BookmarkSimpleIcon size={22} className="ml-auto" />
       </div>
 
       {/* caption */}
@@ -130,7 +119,7 @@ const Post = ({ talk }: { talk: Talk }) => {
         </p>
         <div className="mt-4 flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/5 px-2.5 py-1 text-xs font-medium text-ink/70">
-            <KindIcon size={13} stroke={1.8} aria-hidden />
+            <KindIcon size={13} aria-hidden />
             {talk.kind}
           </span>
           {talk.url && (
@@ -141,7 +130,7 @@ const Post = ({ talk }: { talk: Talk }) => {
               data-sfx="tap"
               className="inline-flex items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline"
             >
-              Event page <ArrowUpRight className="h-3.5 w-3.5" />
+              Event page <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </a>
           )}
         </div>
@@ -157,7 +146,7 @@ const PressTile = ({ item }: { item: Press }) => {
     <>
       <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-neutral-100" data-sfx-hover="hoverImage">
         {src ? (
-          <img src={src} alt={item.title} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          <Img src={src} alt={item.title} sizes="(min-width: 640px) 46vw, 92vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
         ) : (
           <div className="ph-tile absolute inset-0 flex items-end p-5">
             <span className="font-hn text-3xl font-medium leading-none tracking-[-0.03em]" style={{ color: item.tone ?? "#1d1d1f" }}>
@@ -207,7 +196,7 @@ const Events = () => {
           const KindIcon = KIND_ICON[k];
           return (
             <div key={k}>
-              <KindIcon size={20} stroke={1.6} className="text-ink/50" aria-hidden />
+              <KindIcon size={20} className="text-ink/50" aria-hidden />
               <div className="mt-3 font-hn text-4xl font-medium tracking-[-0.03em] text-ink sm:text-5xl">
                 <CountUp value={count(k)} />
               </div>

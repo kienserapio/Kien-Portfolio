@@ -29,6 +29,12 @@ describe("routeHtml", () => {
     expect(html).toContain("<p>A &amp; B</p>");
   });
 
+  it("fetches the hero portrait early on the home page only", () => {
+    const preload = (path: string) => doc(routeHtml(template, { ...page, path })).querySelectorAll("link[rel=preload][as=image]").length;
+    expect([preload("/"), preload("/work/x")]).toEqual([1, 0]);
+    expect(doc(notFoundHtml(template)).querySelector("link[rel=preload][as=image]")).toBeNull();
+  });
+
   it("fails when the template loses a tag", () => {
     expect(() => routeHtml(template.replace(/<title>.*<\/title>/, ""), page)).toThrow(/expected one/);
   });

@@ -47,7 +47,7 @@ const writingIndex = (): Plugin => {
 
 /**
  * One HTML file per public route (about.html, work/wika-ph.html, ...) plus 404.html, from the built index.html and
- * src/lib/page-meta.ts. vercel.json serves them without the extension (cleanUrls), so a real page returns 200 with
+ * src/lib/page-text.ts. vercel.json serves them without the extension (cleanUrls), so a real page returns 200 with
  * its own title and canonical, and an unknown address returns a real 404.
  */
 const routeHtml = (): Plugin => {
@@ -63,7 +63,7 @@ const routeHtml = (): Plugin => {
       async handler() {
         const vite = await createServer({ server: { middlewareMode: true, hmr: false, watch: null }, appType: "custom", optimizeDeps: { noDiscovery: true }, logLevel: "error" });
         try {
-          const { allPages } = await vite.ssrLoadModule("/src/lib/page-meta.ts");
+          const { allPages } = await vite.ssrLoadModule("/src/lib/page-text.ts");
           const html = await vite.ssrLoadModule("/src/lib/route-html.ts");
           const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
           const pages = allPages();

@@ -35,6 +35,9 @@ const textHtml = (t: NonNullable<PageMeta["text"]>) =>
 const body = (html: string, title: string, description: string, text: PageMeta["text"] = []) =>
   swap(html, /<noscript>\s*<h1>[\s\S]*?<\/h1>/, `<noscript>\n      <h1>${esc(title)}</h1>\n      <p>${esc(description)}</p>${textHtml(text)}`);
 
+/** The hero portrait is only on the home page, so no other page should fetch it early. */
+const dropHeroPreload = (html: string) => swap(html, /\s*<!-- The hero portrait[^>]*-->\s*<link rel="preload" as="image"[^>]*>/, "");
+
 /** index.html with this route's own head tags. */
 export const routeHtml = (template: string, p: PageMeta) => {
   const url = absoluteUrl(p.path);
@@ -55,6 +58,7 @@ export const routeHtml = (template: string, p: PageMeta) => {
   h = meta(h, "name", "twitter:image:alt", alt);
   // The template states the size of the default share image only.
   if (image !== DEFAULT_OG_IMAGE) h = h.replace(/\s*<meta property="og:image:(?:width|height)" content="[^"]*"\s*\/?>/g, "");
+  if (p.path !== "/") h = dropHeroPreload(h);
   const ld = [...(p.ld ?? []), ...(p.path === "/" ? [] : [crumbs(p)])];
   if (ld.length) h = swap(h, /<\/head>/, `${ld.map(ldTag).join("\n    ")}\n  </head>`);
   return body(h, p.title, p.description, p.text);
@@ -65,7 +69,7 @@ export const notFoundHtml = (template: string) => {
   const title = "Page not found — Kien Serapio";
   const text = "This page got lost in translation.";
   let h = swap(template, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
-  h = swap(h, /\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "");
+  h = dropHeroPreload(swap(h, /\s*<link rel="canonical" href="[^"]*"\s*\/?>/, ""));
   h = meta(h, "name", "robots", "noindex, nofollow");
   h = meta(h, "name", "description", text);
   h = meta(h, "property", "og:title", title);

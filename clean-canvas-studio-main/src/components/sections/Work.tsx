@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { easeInOut, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowUpRight, Briefcase, Rocket, Sparkles, WifiOff } from "lucide-react";
+import { ArrowUpRightIcon, BriefcaseIcon, RocketLaunchIcon, SparkleIcon, WifiSlashIcon } from "@phosphor-icons/react";
 import SectionHead from "@/components/kit/SectionHead";
 import Cta from "@/components/kit/Cta";
 import Device from "@/components/kit/Device";
@@ -11,6 +11,7 @@ import { Reveal } from "@/components/fx/Reveal";
 import { CountUp } from "@/components/fx/CountUp";
 import { WobbleCard } from "@/components/ui/wobble-card";
 import { getLenis } from "@/lib/lenis";
+import { pauseOffscreen } from "@/lib/pause-offscreen";
 import { flagships, mediaFor, projects, type Category, type Project } from "@/data/projects";
 
 /** Cover (or first image / Dialecto's demo video) for a project's mockup. */
@@ -43,7 +44,7 @@ const Meta = ({ p }: { p: Project }) => (
 const Mockup = ({ p, className }: { p: Project; className?: string }) => {
   const { src, video } = shotFor(p);
   if (!src && !video) return <Photo alt={`${p.name} screenshot`} ratio={p.device === "phone" ? "9/19" : "16/10"} className={className} label="Screens coming soon" />;
-  return <Device kind={p.device} src={src} videoSrc={video} url={p.urlLabel} className={className} />;
+  return <Device kind={p.device} src={src} videoSrc={video} url={p.urlLabel} className={className} sizes={p.device === "phone" ? "272px" : "(min-width: 768px) 620px, 84vw"} />;
 };
 
 const Copy = ({ p, i }: { p: Project; i: number }) => (
@@ -322,7 +323,7 @@ const VizOffline = () => (
 const TEASE: {
   title: string;
   blurb: string;
-  Icon: typeof Sparkles;
+  Icon: typeof SparkleIcon;
   Viz: () => JSX.Element;
   to: string;
   count?: number;
@@ -331,7 +332,7 @@ const TEASE: {
   {
     title: "AI systems",
     blurb: "Agents, retrieval and on-device models. The AI interprets; tested code does the math.",
-    Icon: Sparkles,
+    Icon: SparkleIcon,
     Viz: VizAgents,
     to: `/work?c=${encodeURIComponent("AI systems")}`,
     count: projects.filter((p) => p.category === "AI systems" || p.ai).length,
@@ -340,7 +341,7 @@ const TEASE: {
   {
     title: "Client work",
     blurb: "Web and mobile products for businesses in Australia and the Philippines.",
-    Icon: Briefcase,
+    Icon: BriefcaseIcon,
     Viz: VizWindows,
     to: `/work?c=${encodeURIComponent("Client work")}`,
     count: projects.filter((p) => p.category === "Client work").length,
@@ -349,7 +350,7 @@ const TEASE: {
   {
     title: "Products & community",
     blurb: "Built because people needed them: fans, a nationwide developer community, a game jam.",
-    Icon: Rocket,
+    Icon: RocketLaunchIcon,
     Viz: VizBars,
     to: `/work?c=${encodeURIComponent("Products & community")}`,
     count: projects.filter((p) => p.category === "Products & community").length,
@@ -358,7 +359,7 @@ const TEASE: {
   {
     title: "Offline-first",
     blurb: "Classrooms, warehouses and campuses with bad signal. The work keeps going, then syncs.",
-    Icon: WifiOff,
+    Icon: WifiSlashIcon,
     Viz: VizOffline,
     to: "/work",
     span: "lg:col-span-3",
@@ -372,15 +373,15 @@ const Bento = () => (
         <Link to={t.to} data-sfx="navigate" data-sfx-hover="hoverImage" className="no-scale group block h-full">
           <WobbleCard containerClassName="h-full bg-[#f5f5f7] ring-1 ring-ink/5" className="flex h-full flex-col p-0 sm:p-0">
             {/* visual, faded into the card from the bottom */}
-            <div className="relative h-48 overflow-hidden sm:h-56">
+            <div ref={pauseOffscreen} className="relative h-48 overflow-hidden sm:h-56">
               <t.Viz />
               <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f5f5f7]/0 via-[#f5f5f7]/20 to-[#f5f5f7]" />
             </div>
             <div className="relative flex flex-1 flex-col gap-2 px-6 pb-7 sm:px-8 sm:pb-8">
               <div className="flex items-center gap-2.5 text-ink">
-                <t.Icon className="h-5 w-5" strokeWidth={1.75} />
+                <t.Icon className="h-5 w-5" />
                 <h3 className="font-hn text-xl font-medium tracking-[-0.02em] sm:text-2xl">{t.title}</h3>
-                <ArrowUpRight className="ml-auto h-5 w-5 text-ink/30 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink/60" />
+                <ArrowUpRightIcon className="ml-auto h-5 w-5 text-ink/30 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink/60" />
               </div>
               <p className="max-w-md text-[15px] leading-relaxed text-ink/60">{t.blurb}</p>
               {t.count ? <span className="mt-auto pt-3 text-[12px] uppercase tracking-[0.18em] text-ink/40">{t.count} projects</span> : null}

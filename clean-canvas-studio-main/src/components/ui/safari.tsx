@@ -1,5 +1,8 @@
 import type { HTMLAttributes } from "react"
 
+import { Img } from "@/components/kit/Img"
+import { LazyVideo } from "@/components/kit/LazyVideo"
+
 const SAFARI_WIDTH = 1203
 const SAFARI_HEIGHT = 753
 const SCREEN_X = 1
@@ -20,6 +23,7 @@ export interface SafariProps extends HTMLAttributes<HTMLDivElement> {
   imageSrc?: string
   videoSrc?: string
   mode?: SafariMode
+  sizes?: string
 }
 
 export function Safari({
@@ -27,6 +31,7 @@ export function Safari({
   videoSrc,
   url,
   mode = "default",
+  sizes = "(min-width: 1152px) 1072px, 94vw",
   className,
   style,
   ...props
@@ -53,15 +58,7 @@ export function Safari({
             height: `${HEIGHT_PCT}%`,
           }}
         >
-          <video
-            className="block size-full object-cover"
-            src={videoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-          />
+          <LazyVideo className="absolute inset-0 size-full object-cover" src={videoSrc!} poster={imageSrc} sizes={sizes} />
         </div>
       )}
 
@@ -76,11 +73,10 @@ export function Safari({
             borderRadius: "0 0 11px 11px",
           }}
         >
-          <img
+          <Img
             src={imageSrc}
             alt=""
-            loading="lazy"
-            decoding="async"
+            sizes={sizes}
             className="block size-full object-cover object-top"
           />
         </div>

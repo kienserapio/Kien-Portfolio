@@ -1,7 +1,8 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { motion, useScroll, useSpring } from "motion/react";
+import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import { Reveal } from "@/components/fx/Reveal";
 import { ArticleCard } from "@/components/kit/ArticleCard";
@@ -16,7 +17,7 @@ type MdxProps = { components?: Record<string, unknown> };
 const components = {
   img: ({ src, alt, title }: { src?: string; alt?: string; title?: string }) => (
     <figure className="not-prose my-10">
-      <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" className="w-full rounded-2xl bg-neutral-100" data-sfx-hover="hoverImage" />
+      <Img src={src} alt={alt ?? ""} sizes="(min-width: 768px) 720px, 92vw" className="w-full rounded-2xl bg-neutral-100" data-sfx-hover="hoverImage" />
       {title && <figcaption className="mt-3 text-center text-sm text-ink/50">{title}</figcaption>}
     </figure>
   ),
@@ -82,7 +83,7 @@ const Article = () => {
 
       <article className="mx-auto max-w-3xl px-6">
         <Link to="/writing" data-sfx="navigate" className="no-scale inline-flex items-center gap-2 text-sm text-ink/55 hover:text-ink">
-          <ArrowLeft className="h-4 w-4" /> Writing
+          <ArrowLeftIcon className="h-4 w-4" /> Writing
         </Link>
         <Reveal>
           <div className="mt-8 text-sm text-ink/50">
@@ -103,7 +104,7 @@ const Article = () => {
       {meta.cover && (
         <Reveal className="mx-auto mt-12 max-w-5xl px-6" y={30}>
           <figure>
-            <img src={meta.cover} alt={meta.coverAlt ?? ""} className="w-full rounded-3xl bg-neutral-100" {...{ fetchpriority: "high" }} />
+            <Img src={meta.cover} alt={meta.coverAlt ?? ""} loading="eager" sizes="(min-width: 1100px) 1000px, 92vw" className="w-full rounded-3xl bg-neutral-100" {...{ fetchpriority: "high" }} />
             {meta.coverCaption && <figcaption className="mt-3 text-center text-sm text-ink/50">{meta.coverCaption}</figcaption>}
           </figure>
         </Reveal>
@@ -122,7 +123,7 @@ const Article = () => {
             data-sfx="tap"
             className="no-scale inline-flex items-center gap-1.5 text-sm text-ink/55 hover:text-ink"
           >
-            Also published on Medium <ArrowUpRight className="h-4 w-4" />
+            Also published on Medium <ArrowUpRightIcon className="h-4 w-4" />
           </a>
         )}
       </div>

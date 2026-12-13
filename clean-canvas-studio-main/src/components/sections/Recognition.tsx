@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { Img } from "@/components/kit/Img";
 import { CometCard } from "@/components/ui/comet-card";
 import { Reveal } from "@/components/fx/Reveal";
 import Cta from "@/components/kit/Cta";
@@ -61,11 +62,10 @@ export const AwardCard = ({ award, large = false }: { award: Award; dark?: boole
       )}
     >
       {src ? (
-        <img
+        <Img
           src={src}
           alt=""
-          loading="lazy"
-          decoding="async"
+          sizes={large ? "(min-width: 1024px) 60vw, 92vw" : "(min-width: 640px) 540px, 92vw"}
           className="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-700 group-hover:scale-105"
         />
       ) : (
@@ -84,7 +84,7 @@ export const AwardCard = ({ award, large = false }: { award: Award; dark?: boole
         ) : (
           <span />
         )}
-        {award.url && <ArrowUpRight className="h-4 w-4 text-white/70" />}
+        {award.url && <ArrowUpRightIcon className="h-4 w-4 text-white/70" />}
       </div>
 
       <div className="relative">

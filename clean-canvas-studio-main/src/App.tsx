@@ -11,7 +11,7 @@ import { ScrollProgress } from "@/components/fx/ScrollProgress";
 import Island from "@/components/Island";
 import Dock from "@/components/Dock";
 import CvModal from "@/components/CvModal";
-import { answers } from "@/data/answers";
+import { ANSWER_PATHS } from "@/data/answer-paths";
 import Home from "./pages/Home.tsx";
 
 // Everything but the home page is split out so the first paint stays small.
@@ -84,8 +84,8 @@ const AppRoutes = () => {
         <Route path="/writing/:slug" element={<Page><Article /></Page>} />
         <Route path="/contact" element={<Page bare><ContactPage /></Page>} />
         <Route path="/links" element={<Page><Links /></Page>} />
-        {answers.map((a) => (
-          <Route key={a.path} path={a.path} element={<Page><Answer /></Page>} />
+        {ANSWER_PATHS.map((path) => (
+          <Route key={path} path={path} element={<Page><Answer /></Page>} />
         ))}
         {/* old URLs */}
         <Route path="/work-with-me" element={<Navigate to="/contact" replace />} />

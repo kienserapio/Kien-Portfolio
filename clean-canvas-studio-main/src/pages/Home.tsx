@@ -2,13 +2,13 @@ import { lazy, Suspense } from "react";
 import Seo from "@/components/Seo";
 import Hero from "@/components/sections/Hero";
 import FeaturedBy from "@/components/sections/FeaturedBy";
-import About from "@/components/sections/About";
-import Wika from "@/components/sections/Wika";
 import { PAGES } from "@/lib/page-meta";
 import { PERSON_ID, SITE_URL } from "@/lib/site";
 import { flagships } from "@/data/projects";
 
 // Below the fold: split out so the hero paints first.
+const About = lazy(() => import("@/components/sections/About"));
+const Wika = lazy(() => import("@/components/sections/Wika"));
 const Recognition = lazy(() => import("@/components/sections/Recognition"));
 const Press = lazy(() => import("@/components/sections/Press"));
 const Stage = lazy(() => import("@/components/sections/Stage"));
@@ -49,9 +49,9 @@ const Home = () => (
     <Seo {...PAGES.home} jsonLd={HOME_JSON_LD} />
     <Hero />
     <FeaturedBy />
-    <About />
-    <Wika />
     <Suspense fallback={<div className="min-h-screen" />}>
+      <About />
+      <Wika />
       <Recognition />
       <Press />
       <Stage />

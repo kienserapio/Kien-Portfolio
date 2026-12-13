@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import { Reveal, SplitWords } from "@/components/fx/Reveal";
 import {
@@ -91,7 +92,7 @@ const SKILL_GROUPS: { label: string; items: string[] }[] = [
 
 const Mark = ({ e }: { e: Experience }) =>
   e.logo ? (
-    <img src={e.logo} alt="" loading="lazy" decoding="async" className="h-10 w-10 rounded-xl border border-ink/10 bg-white object-cover" />
+    <Img src={e.logo} alt="" sizes="40px" className="h-10 w-10 rounded-xl border border-ink/10 bg-white object-cover" />
   ) : (
     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-xs font-medium tracking-wide text-white">
       {e.monogram ?? e.company.slice(0, 2).toUpperCase()}
@@ -170,7 +171,7 @@ const About = () => {
           data-sfx-hover="hoverImage"
         >
           {headshot ? (
-            <img src={headshot.src} alt={headshot.alt || "Kien Serapio"} width={headshot.w} height={headshot.h} className="absolute inset-0 h-full w-full object-cover" />
+            <Img src={headshot.src} alt={headshot.alt || "Kien Serapio"} loading="eager" sizes="(min-width: 768px) 448px, 92vw" width={headshot.w} height={headshot.h} className="absolute inset-0 h-full w-full object-cover" />
           ) : (
             <img src="/kien-cutout.webp" alt="Kien Serapio" width={1180} height={1130} className="absolute inset-x-0 bottom-0 h-[92%] w-full object-cover object-[45%_0%]" />
           )}

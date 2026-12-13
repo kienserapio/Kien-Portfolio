@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, LockSimpleIcon } from "@phosphor-icons/react";
+import { Img } from "@/components/kit/Img";
 import { useDragScroll } from "@/hooks/useDragScroll";
 import Seo from "@/components/Seo";
 import Cta from "@/components/kit/Cta";
@@ -87,7 +88,7 @@ const PhoneShelf = ({ phones, onOpen }: { phones: MediaImage[]; onOpen: (im: Med
               data-sfx="swipe"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-opacity disabled:opacity-30"
             >
-              {d < 0 ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+              {d < 0 ? <ArrowLeftIcon className="h-4 w-4" /> : <ArrowRightIcon className="h-4 w-4" />}
             </button>
           ))}
         </div>
@@ -121,13 +122,12 @@ const Gallery = ({ p, onOpen }: { p: P; onOpen: (im: MediaImage) => void }) => {
                 aria-label={`Enlarge: ${im.alt}`}
                 className="no-scale group block w-full overflow-hidden rounded-2xl bg-[#f2f2f4] shadow-[0_20px_50px_-24px_rgba(29,29,31,0.35)] ring-1 ring-ink/5"
               >
-                <img
+                <Img
                   src={im.src}
                   alt={im.alt}
                   width={im.w}
                   height={im.h}
-                  loading="lazy"
-                  decoding="async"
+                  sizes={wide.length % 2 === 1 && i === 0 ? "(min-width: 1152px) 1072px, 92vw" : "(min-width: 768px) 46vw, 92vw"}
                   className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </button>
@@ -231,7 +231,7 @@ const Project = () => {
         <Reveal delay={0.22} className="mt-8 flex flex-wrap items-center gap-3">
           {p.url && p.status !== "Internal" && (
             <Cta href={p.url}>
-              Visit {p.urlLabel ?? "Site"} <ArrowUpRight className="h-4 w-4" />
+              Visit {p.urlLabel ?? "Site"} <ArrowUpRightIcon className="h-4 w-4" />
             </Cta>
           )}
           {p.repo && (
@@ -241,7 +241,7 @@ const Project = () => {
           )}
           {p.status === "Internal" && (
             <p className="inline-flex items-center gap-2 rounded-full bg-[#f2f2f4] px-4 py-2.5 text-[13px] text-ink/60">
-              <Lock className="h-3.5 w-3.5" /> Internal tool, shown with permission. Not publicly accessible.
+              <LockSimpleIcon className="h-3.5 w-3.5" /> Internal tool, shown with permission. Not publicly accessible.
             </p>
           )}
         </Reveal>
@@ -337,16 +337,15 @@ const Project = () => {
               <span className="font-hn text-4xl font-medium tracking-[-0.04em] text-ink sm:text-5xl">{next.name}</span>
               <span className="max-w-sm text-[15px] leading-relaxed text-ink/60">{next.tagline}</span>
               <span className="mt-2 inline-flex items-center gap-2 text-sm text-ink">
-                Read the story <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                Read the story <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
             </div>
             <div className="overflow-hidden rounded-2xl">
               {nextCover ? (
-                <img
+                <Img
                   src={nextCover}
                   alt=""
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(min-width: 768px) 46vw, 92vw"
                   className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
               ) : (
@@ -357,7 +356,7 @@ const Project = () => {
         </Reveal>
         <div className="mt-10 flex justify-center">
           <Link to="/work" data-sfx="navigate" className="inline-flex items-center gap-2 text-sm text-ink/60 hover:text-ink">
-            <ArrowLeft className="h-4 w-4" /> All work
+            <ArrowLeftIcon className="h-4 w-4" /> All work
           </Link>
         </div>
       </section>

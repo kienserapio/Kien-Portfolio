@@ -1,6 +1,7 @@
 import { useSearchParams, Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRightIcon, CompassToolIcon, EnvelopeSimpleIcon, HammerIcon, LifebuoyIcon, LinkedinLogoIcon, type Icon } from "@phosphor-icons/react";
+import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import InquiryForm from "@/components/InquiryForm";
 import { CountUp } from "@/components/fx/CountUp";
@@ -128,7 +129,7 @@ const ContactPage = () => {
               </div>
               <p className="mt-3 max-w-[30ch] leading-snug text-ink/70">{r.label}</p>
               <p className="mt-4 flex items-center gap-2.5 text-sm font-medium text-ink lg:mt-auto lg:pt-5">
-                <img src={r.logo} alt="" width={28} height={28} className="h-7 w-7 rounded-lg bg-white object-contain ring-1 ring-ink/10" />
+                <Img src={r.logo} alt="" sizes="28px" width={28} height={28} className="h-7 w-7 rounded-lg bg-white object-contain ring-1 ring-ink/10" />
                 {r.company}
               </p>
             </Reveal>
@@ -151,11 +152,10 @@ const ContactPage = () => {
               <Reveal as="li" key={c.slug} delay={(i % 3) * 0.06} y={24}>
                 <Link to={`/work/${c.slug}`} data-sfx="navigate" data-sfx-hover="hoverImage" className={`no-scale group block rounded-3xl ${FOCUS}`}>
                   <div className="overflow-hidden rounded-3xl bg-[#f2f2f4] ring-1 ring-ink/5">
-                    <img
+                    <Img
                       src={cover}
                       alt=""
-                      loading="lazy"
-                      decoding="async"
+                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
                       className={`aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none ${p.device === "phone" ? "object-top" : "object-left-top"}`}
                     />
                   </div>
@@ -177,7 +177,7 @@ const ContactPage = () => {
           {TEAMS.map((t) => (
             <Reveal as="li" key={t.company} y={20} className="grid gap-3 py-6 md:grid-cols-[1fr_1.6fr] md:items-center md:gap-12">
               <div className="flex items-center gap-3">
-                <img src={t.logo} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-xl bg-white object-contain ring-1 ring-ink/10" />
+                <Img src={t.logo} alt="" width={40} height={40} sizes="40px" className="h-10 w-10 rounded-xl bg-white object-contain ring-1 ring-ink/10" />
                 <h3 className="font-hn text-lg font-medium tracking-[-0.02em] text-ink">{t.company}</h3>
               </div>
               <p className="max-w-[60ch] leading-relaxed text-ink/70">{t.built}</p>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Download, X } from "lucide-react";
+import { ArrowUpRightIcon, DownloadSimpleIcon, XIcon } from "@phosphor-icons/react";
 import { CV_PATH } from "@/data/profile";
 import { getLenis } from "@/lib/lenis";
 import { sfx } from "@/lib/sound";
@@ -117,7 +117,7 @@ export const CvModal = () => {
                   data-sfx="tap"
                   className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm transition-[background-color,scale] duration-200 ease-out hover:bg-black/[0.05]"
                 >
-                  <Download size={15} strokeWidth={1.8} />
+                  <DownloadSimpleIcon size={15} />
                   <span className="hidden sm:inline">Download</span>
                 </a>
                 <a
@@ -127,7 +127,7 @@ export const CvModal = () => {
                   data-sfx="tap"
                   className="inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-sm transition-[background-color,scale] duration-200 ease-out hover:bg-black/[0.05]"
                 >
-                  <ArrowUpRight size={15} strokeWidth={1.8} />
+                  <ArrowUpRightIcon size={15} />
                   <span className="hidden sm:inline">New tab</span>
                 </a>
                 <button
@@ -137,7 +137,7 @@ export const CvModal = () => {
                   aria-label="Close"
                   className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white transition-[background-color,scale] duration-200 ease-out hover:bg-neutral-700 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
                 >
-                  <X size={16} strokeWidth={2} />
+                  <XIcon size={16} />
                 </button>
               </div>
             </div>

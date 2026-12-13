@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
+import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import SectionHead from "@/components/kit/SectionHead";
 import Photo from "@/components/kit/Photo";
@@ -91,11 +92,10 @@ const Card = ({ p, i }: { p: Project; i: number }) => {
         <div className="relative overflow-hidden rounded-3xl bg-[#f2f2f4] shadow-[0_1px_0_rgba(29,29,31,0.04)]">
           {cover ? (
             <div className="aspect-[16/10] overflow-hidden">
-              <img
+              <Img
                 src={cover}
                 alt={`${p.name}: ${p.tagline}`}
-                loading="lazy"
-                decoding="async"
+                sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
                 className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
                   p.device === "phone" ? "object-top" : "object-left-top"
                 }`}

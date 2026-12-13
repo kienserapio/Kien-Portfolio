@@ -10,6 +10,7 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import { QRCodeSVG } from "qrcode.react";
+import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import { Reveal } from "@/components/fx/Reveal";
 import Crumbs from "@/components/kit/Crumbs";
@@ -32,7 +33,7 @@ const ICON: Record<Exclude<LinkCard["id"], "wika">, Icon> = {
 };
 
 const Logo = ({ id }: { id: LinkCard["id"] }) => {
-  if (id === "wika") return <img src="/logos/icon.png" alt="" width={48} height={48} className="h-12 w-12 rounded-xl object-cover" />;
+  if (id === "wika") return <Img src="/logos/icon.png" alt="" loading="eager" sizes="48px" width={48} height={48} className="h-12 w-12 rounded-xl object-cover" />;
   const Mark = ICON[id];
   return (
     <span className="grid h-12 w-12 place-items-center rounded-xl bg-ink text-white">

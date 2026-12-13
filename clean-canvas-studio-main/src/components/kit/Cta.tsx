@@ -1,7 +1,8 @@
 import { useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
+import { pauseOffscreen } from "@/lib/pause-offscreen";
 
 type Base = {
   children: ReactNode;
@@ -41,7 +42,7 @@ export const Cta = (props: CtaProps) => {
     variant === "primary" ? (
       <>
         {/* shimmer: a conic spark that orbits the edge */}
-        <span aria-hidden className="absolute inset-0 -z-30 overflow-visible blur-[2px] [container-type:size]">
+        <span ref={pauseOffscreen} aria-hidden className="absolute inset-0 -z-30 overflow-visible blur-[2px] [container-type:size]">
           <span className="absolute inset-0 aspect-square h-[100cqh] animate-shimmer-slide rounded-none">
             <span className="absolute -inset-full w-auto animate-spin-around [background:conic-gradient(from_calc(270deg-(var(--spread)*0.5)),transparent_0,var(--shimmer-color)_var(--spread),transparent_var(--spread))]" />
           </span>
@@ -70,7 +71,7 @@ export const Cta = (props: CtaProps) => {
         </span>
         <span className="absolute inset-0 z-10 flex translate-x-10 items-center justify-center gap-2 text-white opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
           <span>{children}</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRightIcon className="h-4 w-4" />
         </span>
       </>
     );

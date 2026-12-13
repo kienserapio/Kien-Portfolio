@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { HandshakeIcon } from "@phosphor-icons/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRightIcon, HandshakeIcon } from "@phosphor-icons/react";
 import { Reveal, SplitWords } from "@/components/fx/Reveal";
 import { Cta } from "@/components/kit/Cta";
 import { openCv } from "@/components/CvModal";
@@ -55,7 +54,7 @@ const Contact = () => {
                 <li key={label}>
                   <a href={href} target="_blank" rel="noreferrer" data-sfx="tap" className="group inline-flex items-center gap-1 transition-opacity duration-300 hover-dim">
                     {label}
-                    <ArrowUpRight size={14} strokeWidth={1.8} className="opacity-50" />
+                    <ArrowUpRightIcon size={14} className="opacity-50" />
                   </a>
                 </li>
               ))}

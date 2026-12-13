@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
+import { srcSetFor } from "@/components/kit/Img";
+import { pauseOffscreen } from "@/lib/pause-offscreen";
 import { cn } from "@/lib/utils";
 export const ThreeDMarquee = ({
   images,
@@ -17,6 +19,7 @@ export const ThreeDMarquee = ({
   });
   return (
     <div
+      ref={pauseOffscreen}
       className={cn(
         "mx-auto block h-[600px] overflow-hidden rounded-2xl max-sm:h-[25rem]",
         className,
@@ -31,15 +34,10 @@ export const ThreeDMarquee = ({
             className="relative top-96 right-[50%] grid size-full origin-top-left grid-cols-4 gap-8 [transform-style:preserve-3d]"
           >
             {chunks.map((subarray, colIndex) => (
-              <motion.div
-                animate={{ y: colIndex % 2 === 0 ? 100 : -100 }}
-                transition={{
-                  duration: colIndex % 2 === 0 ? 10 : 15,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                }}
+              <div
+                style={{ "--drift": colIndex % 2 ? "-100px" : "100px", animationDuration: colIndex % 2 ? "15s" : "10s" } as React.CSSProperties}
                 key={colIndex + "marquee"}
-                className="flex flex-col items-start gap-8"
+                className="column-drift flex flex-col items-start gap-8"
               >
                 <GridLineVertical className="-left-4" offset="80px" />
                 {subarray.map((image, imageIndex) => (
@@ -56,6 +54,8 @@ export const ThreeDMarquee = ({
                         ease: "easeInOut",
                       }}
                       key={imageIndex + image}
+                      srcSet={srcSetFor(image)}
+                      sizes="(min-width: 1024px) 406px, 305px"
                       src={image}
                       alt={`Image ${imageIndex + 1}`}
                       className="aspect-[970/700] rounded-lg object-cover ring ring-gray-950/5 hover:shadow-2xl"
@@ -64,7 +64,7 @@ export const ThreeDMarquee = ({
                     />
                   </div>
                 ))}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

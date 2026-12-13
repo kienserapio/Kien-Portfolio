@@ -79,7 +79,7 @@ function useActiveSection(enabled: boolean) {
     );
     // sections below the fold mount lazily, so keep watching for them
     const seen = new Set<Element>();
-    const observeAll = () =>
+    const observeAll = () => {
       SECTION_IDS.forEach((id) => {
         const el = document.getElementById(id);
         if (el && !seen.has(el)) {
@@ -87,9 +87,12 @@ function useActiveSection(enabled: boolean) {
           io.observe(el);
         }
       });
-    observeAll();
+      // all found: stop listening, so the page's own updates cost nothing here
+      if (seen.size === SECTION_IDS.length) mo.disconnect();
+    };
     const mo = new MutationObserver(observeAll);
     mo.observe(document.body, { childList: true, subtree: true });
+    observeAll();
     return () => {
       io.disconnect();
       mo.disconnect();
@@ -228,7 +231,8 @@ export const Dock = () => {
       initial={{ y: 90, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.5 }}
-      className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 sm:bottom-6"
+      // contained: magnifying the dock never re-lays out the page
+      className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 [contain:layout] sm:bottom-6"
     >
       <motion.div
         onPointerMove={(e) => {

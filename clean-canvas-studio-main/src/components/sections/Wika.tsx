@@ -4,6 +4,7 @@ import { Cta } from "@/components/kit/Cta";
 import { Phone } from "@/components/kit/Device";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { WIKA } from "@/data/profile";
+import { pauseOffscreen } from "@/lib/pause-offscreen";
 
 const SCREENS = [1, 2, 3, 4, 5, 6, 7].map((i) => `/wika/sim-${i}.webp`);
 
@@ -106,7 +107,7 @@ const Wika = () => (
     {/* Screens, in real iPhone frames */}
     <Reveal className="relative mt-16 overflow-hidden" y={50}>
       {/* generous vertical padding so the phones' drop shadows aren't clipped */}
-      <div className="marquee-slow flex w-max gap-6 pb-20 pt-8">
+      <div ref={pauseOffscreen} className="marquee-slow flex w-max gap-6 pb-20 pt-8">
         {[...SCREENS, ...SCREENS].map((src, i) => (
           <div key={i} className="w-[210px] shrink-0 md:w-[250px]">
             <Phone src={src} alt={`Wika PH app screen ${(i % SCREENS.length) + 1}`} />

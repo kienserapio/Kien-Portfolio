@@ -1,4 +1,5 @@
-import { ImageIcon } from "lucide-react";
+import { ImageIcon } from "@phosphor-icons/react";
+import { Img } from "@/components/kit/Img";
 import { cn } from "@/lib/utils";
 
 /**
@@ -12,6 +13,7 @@ export const Photo = ({
   className,
   ratio = "4/3",
   priority = false,
+  sizes = "(min-width: 1024px) 45vw, 92vw",
 }: {
   src?: string;
   alt: string;
@@ -19,6 +21,7 @@ export const Photo = ({
   className?: string;
   ratio?: string;
   priority?: boolean;
+  sizes?: string;
 }) => (
   <div
     className={cn("relative overflow-hidden rounded-2xl bg-neutral-100", className)}
@@ -26,16 +29,16 @@ export const Photo = ({
     data-sfx-hover="hoverImage"
   >
     {src ? (
-      <img
+      <Img
+        sizes={sizes}
         src={src}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
-        decoding="async"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
     ) : (
       <div className="ph-tile absolute inset-0 flex flex-col items-center justify-center gap-2 text-ink/35" role="img" aria-label={`${alt} (photo coming soon)`}>
-        <ImageIcon className="h-6 w-6" strokeWidth={1.5} />
+        <ImageIcon className="h-6 w-6" />
         <span className="text-[11px] font-medium uppercase tracking-[0.2em]">{label}</span>
       </div>
     )}

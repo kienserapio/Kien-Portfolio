@@ -79,19 +79,23 @@ export function Globe({
     window.addEventListener("resize", onResize)
     onResize()
 
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const globe = createGlobe(canvasRef.current!, {
       ...config,
-      width: widthRef.current * 2,
-      height: widthRef.current * 2,
+      devicePixelRatio: dpr,
+      width: widthRef.current * dpr,
+      height: widthRef.current * dpr,
       onRender: (state) => {
         if (!pointerInteracting.current) phiRef.current += 0.005
         state.phi = phiRef.current + rs.get()
-        state.width = widthRef.current * 2
-        state.height = widthRef.current * 2
+        state.width = widthRef.current * dpr
+        state.height = widthRef.current * dpr
       },
     })
 
-    setTimeout(() => (canvasRef.current!.style.opacity = "1"), 0)
+    setTimeout(() => {
+      if (canvasRef.current) canvasRef.current.style.opacity = "1"
+    }, 0)
     return () => {
       globe.destroy()
       window.removeEventListener("resize", onResize)

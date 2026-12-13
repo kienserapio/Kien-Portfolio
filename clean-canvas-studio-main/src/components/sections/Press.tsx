@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
+import { Img } from "@/components/kit/Img";
 import { useDragScroll } from "@/hooks/useDragScroll";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { Reveal } from "@/components/fx/Reveal";
 import SectionHead from "@/components/kit/SectionHead";
 import { ScrollVelocityContainer, ScrollVelocityRow } from "@/components/ui/scroll-based-velocity";
@@ -17,11 +18,10 @@ export const PressCard = ({ item, compact = false }: { item: PressItem; compact?
   const media = (
     <div className={cn("relative overflow-hidden rounded-2xl", compact ? "aspect-[16/10]" : "aspect-[4/3]")} data-sfx-hover="hoverImage">
       {src ? (
-        <img
+        <Img
           src={src}
           alt={`${item.outlet}: ${item.title}`}
-          loading="lazy"
-          decoding="async"
+          sizes="(min-width: 640px) 380px, 80vw"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       ) : (
@@ -60,7 +60,7 @@ export const PressCard = ({ item, compact = false }: { item: PressItem; compact?
           <>
             <span aria-hidden>·</span>
             <span className="inline-flex items-center gap-0.5 text-ink/70">
-              Read <ArrowUpRight className="h-3.5 w-3.5" />
+              Read <ArrowUpRightIcon className="h-3.5 w-3.5" />
             </span>
           </>
         )}
@@ -124,7 +124,7 @@ const Press = () => {
             data-sfx="swipe"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-opacity disabled:opacity-30"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeftIcon className="h-4 w-4" />
           </button>
           <button
             type="button"
@@ -134,7 +134,7 @@ const Press = () => {
             data-sfx="swipe"
             className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-opacity disabled:opacity-30"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRightIcon className="h-4 w-4" />
           </button>
         </Reveal>
       </div>

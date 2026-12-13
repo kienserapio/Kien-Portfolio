@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { Img } from "@/components/kit/Img";
 import { useDragScroll } from "@/hooks/useDragScroll";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from "@phosphor-icons/react";
 import { Reveal } from "@/components/fx/Reveal";
 import Cta from "@/components/kit/Cta";
 import Photo from "@/components/kit/Photo";
@@ -39,7 +40,7 @@ const TalkPoster = ({ talk, onOpen }: { talk: Talk; onOpen: () => void }) => {
       className="no-scale group relative flex h-[26rem] w-[72vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl bg-ink p-6 text-left text-white sm:h-[30rem] sm:w-[22rem]"
     >
       {src ? (
-        <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105" />
+        <Img src={src} alt="" sizes="(min-width: 640px) 540px, 360px" className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-700 group-hover:scale-105" />
       ) : (
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_80%_at_80%_0%,rgba(255,255,255,0.14),transparent_60%),repeating-linear-gradient(135deg,rgba(255,255,255,0.035)_0_10px,transparent_10px_20px)]" />
       )}
@@ -90,7 +91,7 @@ const TalkDetail = ({ talk, onClose }: { talk: Talk; onClose: () => void }) => {
           data-sfx="none"
           className="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white"
         >
-          <X className="h-4 w-4" />
+          <XIcon className="h-4 w-4" />
         </button>
         <Photo src={src} alt={`${talk.event}, ${talk.host}`} ratio="16/9" label="Event photo coming soon" />
         <div className="px-2 pb-2 pt-6">
@@ -110,7 +111,7 @@ const TalkDetail = ({ talk, onClose }: { talk: Talk; onClose: () => void }) => {
               data-sfx="tap"
               className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline"
             >
-              Event page <ArrowUpRight className="h-4 w-4" />
+              Event page <ArrowUpRightIcon className="h-4 w-4" />
             </a>
           )}
         </div>
@@ -170,7 +171,7 @@ const Stage = () => {
               data-sfx="swipe"
               className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-white text-ink transition-opacity disabled:opacity-30"
             >
-              {d < 0 ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+              {d < 0 ? <ArrowLeftIcon className="h-4 w-4" /> : <ArrowRightIcon className="h-4 w-4" />}
             </button>
           ))}
         </Reveal>

@@ -1,3 +1,4 @@
+import { Img } from "@/components/kit/Img";
 import { Timeline } from "@/components/ui/timeline";
 import { SectionHead } from "@/components/kit/SectionHead";
 import { Cta } from "@/components/kit/Cta";
@@ -7,7 +8,7 @@ export const ExperienceEntry = ({ e }: { e: Experience }) => (
   <div className="pb-6">
     <div className="flex items-center gap-3">
       {e.logo ? (
-        <img src={e.logo} alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-xl object-cover ring-1 ring-ink/10" />
+        <Img src={e.logo} alt="" width={40} height={40} sizes="40px" className="h-10 w-10 rounded-xl object-cover ring-1 ring-ink/10" />
       ) : (
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-[11px] font-medium tracking-wider text-white">
           {e.monogram}

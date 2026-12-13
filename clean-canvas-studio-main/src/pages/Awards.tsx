@@ -1,17 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import {
-  IconAward,
-  IconCalendar,
-  IconCrown,
-  IconDeviceGamepad2,
-  IconMedal,
-  IconPencil,
-  IconRocket,
-  IconTrophy,
-  type Icon,
-} from "@tabler/icons-react";
+import { ArrowUpRightIcon, CalendarBlankIcon, CrownIcon, GameControllerIcon, MedalIcon, PencilSimpleIcon, RocketLaunchIcon, TrophyIcon, type Icon } from "@phosphor-icons/react";
+import { Img } from "@/components/kit/Img";
 import Seo from "@/components/Seo";
 import { Reveal, SplitWords } from "@/components/fx/Reveal";
 import { CountUp } from "@/components/fx/CountUp";
@@ -40,17 +30,17 @@ const SHORT: Record<string, string> = {
 
 /** An icon by the kind of win. */
 const ICON: Record<string, Icon> = {
-  ph100: IconCrown,
-  "devcamp-manila": IconMedal,
-  "founders-live": IconTrophy,
-  "startup-qc-2026": IconMedal,
-  "ggj-2026": IconDeviceGamepad2,
-  "aral-arcade": IconDeviceGamepad2,
-  ywca: IconPencil,
-  packethacks: IconRocket,
-  "startup-qc-2024": IconMedal,
+  ph100: CrownIcon,
+  "devcamp-manila": MedalIcon,
+  "founders-live": TrophyIcon,
+  "startup-qc-2026": MedalIcon,
+  "ggj-2026": GameControllerIcon,
+  "aral-arcade": GameControllerIcon,
+  ywca: PencilSimpleIcon,
+  packethacks: RocketLaunchIcon,
+  "startup-qc-2024": MedalIcon,
 };
-const iconFor = (a: Award) => ICON[a.id] ?? IconAward;
+const iconFor = (a: Award) => ICON[a.id] ?? MedalIcon;
 
 /** Images come from media.json extras once added; "devcamp-manila" lives under its dated key. */
 const imageFor = (a: Award) =>
@@ -117,17 +107,17 @@ const FeaturedCard = ({ award }: { award: Award }) => {
   const card = (
     <div className="group relative flex aspect-[4/5] w-full flex-col justify-end overflow-hidden rounded-[1.6rem] bg-ink p-6 text-white sm:aspect-[5/6] sm:p-8" data-sfx-hover="hoverImage">
       {src ? (
-        <img src={src} alt={`${award.title}, ${award.org}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+        <Img src={src} alt={`${award.title}, ${award.org}`} sizes="(min-width: 1024px) 560px, 92vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
       ) : (
         <div aria-hidden className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(120%_80%_at_50%_0%,#2c2c2e_0%,#1d1d1f_60%)]">
-          <Glyph size={120} stroke={0.8} style={{ color: GOLD }} className="opacity-40" />
+          <Glyph size={120} weight="thin" style={{ color: GOLD }} className="opacity-40" />
         </div>
       )}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
       <div className="relative">
         <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
-          <Glyph size={16} stroke={1.6} style={{ color: GOLD }} aria-hidden />
+          <Glyph size={16} style={{ color: GOLD }} aria-hidden />
           {award.date}
         </div>
         <div className="mt-3 font-hn text-5xl font-medium leading-[0.95] tracking-[-0.04em] sm:text-6xl">{SHORT[award.id] ?? award.title}</div>
@@ -136,7 +126,7 @@ const FeaturedCard = ({ award }: { award: Award }) => {
         </div>
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/15 pt-4">
           {award.project ? <span className="text-sm text-white/70">{award.project}</span> : <span />}
-          {award.url && <ArrowUpRight className="h-4 w-4 text-white/70" aria-hidden />}
+          {award.url && <ArrowUpRightIcon className="h-4 w-4 text-white/70" aria-hidden />}
         </div>
       </div>
     </div>
@@ -157,7 +147,7 @@ const Row = ({ award, i }: { award: Award; i: number }) => {
   const inner = (
     <div className="grid grid-cols-[2.5rem_1fr] gap-x-5 gap-y-1 py-7 sm:grid-cols-[3rem_6rem_1fr_auto] sm:items-baseline sm:gap-x-8">
       <span className="row-span-3 flex h-10 w-10 items-center justify-center rounded-full border sm:row-span-1 sm:h-12 sm:w-12" style={{ borderColor: `${GOLD}55` }}>
-        <Glyph size={20} stroke={1.5} style={{ color: GOLD }} aria-hidden />
+        <Glyph size={20} style={{ color: GOLD }} aria-hidden />
       </span>
       <span className="text-sm tabular-nums text-ink/40">
         {String(i + 1).padStart(2, "0")} · {award.date}
@@ -174,7 +164,7 @@ const Row = ({ award, i }: { award: Award; i: number }) => {
       </div>
       {award.url ? (
         <span className="col-start-2 mt-2 inline-flex items-center gap-1 text-sm font-medium text-ink sm:col-start-auto sm:mt-0">
-          Source <ArrowUpRight className="h-3.5 w-3.5" />
+          Source <ArrowUpRightIcon className="h-3.5 w-3.5" />
         </span>
       ) : (
         <span className="hidden sm:block" />
@@ -191,10 +181,10 @@ const Row = ({ award, i }: { award: Award; i: number }) => {
 };
 
 const STATS: { value: number; label: string; Glyph: Icon }[] = [
-  { value: awards.length, label: "awards & honors", Glyph: IconTrophy },
-  { value: featured.length, label: "won with Wika PH", Glyph: IconMedal },
-  { value: 1, label: "national recognition: PH100", Glyph: IconCrown },
-  { value: years.size, label: "years of wins", Glyph: IconCalendar },
+  { value: awards.length, label: "awards & honors", Glyph: TrophyIcon },
+  { value: featured.length, label: "won with Wika PH", Glyph: MedalIcon },
+  { value: 1, label: "national recognition: PH100", Glyph: CrownIcon },
+  { value: years.size, label: "years of wins", Glyph: CalendarBlankIcon },
 ];
 
 const Awards = () => (
@@ -207,7 +197,7 @@ const Awards = () => (
         <Laurel className="pointer-events-none absolute left-[2%] top-1/2 h-[70%] -translate-y-1/2 text-ink opacity-[0.16] sm:left-[8%]" />
         <Laurel flip className="pointer-events-none absolute right-[2%] top-1/2 h-[70%] -translate-y-1/2 text-ink opacity-[0.16] sm:right-[8%]" />
         <span style={{ color: GOLD }}>
-          <IconCrown size={28} stroke={1.3} aria-hidden />
+          <CrownIcon size={28} aria-hidden />
         </span>
         <Reveal y={10} className="mt-5 text-[11px] font-medium uppercase tracking-[0.32em] text-ink/50">
           Awards &amp; honors
@@ -231,7 +221,7 @@ const Awards = () => (
         {STATS.map(({ value, label, Glyph }, i) => (
           <div key={label} className={cn("px-2 sm:px-6", i > 0 && "sm:border-l sm:border-ink/10")}>
             <span className="flex h-11 w-11 items-center justify-center rounded-full border" style={{ borderColor: `${GOLD}55` }}>
-              <Glyph size={20} stroke={1.5} style={{ color: GOLD }} aria-hidden />
+              <Glyph size={20} style={{ color: GOLD }} aria-hidden />
             </span>
             <div className="mt-5 font-hn text-5xl font-medium tracking-[-0.04em] text-ink">
               <CountUp value={value} />

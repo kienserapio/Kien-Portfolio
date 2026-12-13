@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Fragment, useRef } from "react";
 import { NAME, ROLES } from "@/data/profile";
+import { pauseOffscreen } from "@/lib/pause-offscreen";
 
 /** ms → inline animation-delay */
 const at = (ms: number) => ({ animationDelay: `${ms}ms` });
@@ -57,7 +58,7 @@ const Hero = () => {
       <h1 className="sr-only">Kien Serapio: Founder of Wika PH, AI engineer and software developer in the Philippines</h1>
 
       {/* Greeting + name + roles, all behind the portrait */}
-      <div className="absolute inset-x-0 top-[13svh] z-10 sm:top-[12svh]">
+      <div ref={pauseOffscreen} className="absolute inset-x-0 top-[13svh] z-10 sm:top-[12svh]">
         <p className="anim-fade-up px-6 font-hn text-base text-ink/55 sm:px-10 sm:text-xl" style={at(80)}>
           <span className="anim-wave mr-1.5">Kumusta?</span> I’m
         </p>
@@ -86,6 +87,7 @@ const Hero = () => {
       </div>
 
       {/* Portrait: tall enough that the head reaches the top of the name */}
+      {/* kien-hero.webp is the cutout with its bottom fade baked in. */}
       {/* The outer mask stays put, so the sinking portrait fades into the page instead of being cut off */}
       <div className="pointer-events-none absolute inset-0 z-20 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]">
         <motion.div
@@ -93,18 +95,14 @@ const Hero = () => {
           style={{ y: portraitY, scale: portraitScale, transformOrigin: "50% 100%" }}
         >
           <img
-            src="/kien-cutout.webp"
+            src="/kien-hero.webp"
             alt="Portrait of Kien Serapio"
             width={1180}
             height={1130}
             {...{ fetchpriority: "high" }}
             decoding="async"
             className="anim-portrait h-[86svh] w-auto max-w-none object-contain object-bottom sm:h-[90svh]"
-            style={{
-              ...at(380),
-              WebkitMaskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
-              maskImage: "linear-gradient(to bottom, #000 62%, transparent 97%)",
-            }}
+            style={at(380)}
           />
         </motion.div>
       </div>
@@ -123,7 +121,7 @@ const Hero = () => {
           <div className="text-ink">PH100 2026</div>
           <div>Brightest Minds Under 30</div>
           <div className="mt-2 inline-flex items-center gap-2 text-ink/50">
-            <span className="relative flex h-1.5 w-1.5">
+            <span ref={pauseOffscreen} className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/40" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ink/70" />
             </span>
