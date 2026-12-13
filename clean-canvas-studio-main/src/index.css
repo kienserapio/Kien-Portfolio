@@ -356,7 +356,9 @@
   to { transform: translateY(var(--drift)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .column-drift { animation: none; }
+  .column-drift,
+  .animate-shimmer-slide,
+  .animate-spin-around { animation: none; }
 }
 
 /* Smooth cursor (desktop only): hide the native one everywhere except text fields */
